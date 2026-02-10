@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Uciku ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hot-pink: #ff4d6d;
+            --soft-pink: #ffcad4;
+            --lily-white: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            background: var(--lily-white);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Lily & Heart Rain */
+        .particle {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+            border: 3px solid var(--soft-pink);
+            transition: all 0.5s ease;
+            margin: 20px;
+        }
+
+        .main-img { font-size: 70px; margin-bottom: 10px; }
+        h1 { color: #c9184a; font-size: 24px; margin: 10px 0; }
+
+        /* Love Meter */
+        .meter-container {
+            background: #eee;
+            border-radius: 15px;
+            height: 25px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid var(--soft-pink);
+            cursor: pointer;
+        }
+        #love-bar {
+            background: linear-gradient(90deg, #ff758f, var(--hot-pink));
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Button Next */
+        .btn-yes {
+            background: var(--hot-pink);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            display: none;
+            width: 100%;
+            font-size: 16px;
+            animation: popIn 0.5s;
+        }
+
+        /* Halaman Pesan (Page 2) */
+        #page-pesan { display: none; text-align: left; }
+        .typing-text { font-size: 14px; line-height: 1.6; color: #590d22; }
+        .highlight { color: var(--hot-pink); font-weight: bold; }
+
+        /* QR Code Styling */
+        .qr-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--soft-pink);
+            text-align: center;
+        }
+        .qr-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        .pujian { position: absolute; color: var(--hot-pink); font-weight: bold; font-size: 14px; animation: floatUp 2s forwards; pointer-events: none; }
+        @keyframes floatUp { to { transform: translateY(-120px) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <div id="page-meter">
+        <div class="main-img">🫂</div>
+        <h1>Halo, Uciku!</h1>
+        <p style="font-size: 14px; color: #590d22;">Coba ketuk bar di bawah ini sampai penuh ya! ✨</p>
+        
+        <div class="meter-container" onclick="increaseLove()">
+            <div id="love-bar"></div>
+        </div>
+        <p id="meter-text" style="font-size: 13px; color: #ff758f; font-weight: bold;">Energy buat Uciku: 0%</p>
+        <button class="btn-yes" id="nextPageBtn" onclick="goToNextPage()">Lihat Pesan buat Kamu ✨</button>
+    </div>
+
+    <div id="page-pesan">
+        <div style="text-align: center; font-size: 50px;">🌸</div>
+        <h2 style="color: var(--hot-pink); text-align: center;">Untuk Uciku</h2>
+        <div class="typing-text">
+            Halo Uciku Cantik... ❤️<br><br>
+            Gak berasa ya, meskipun kita kenal <span class="highlight">kurang dari 2 bulan</span>, tapi rasanya bisa se-akrab dan se-manis ini. Aku bersyukur banget bisa kenal kamu.<br><br>
+            Makasih ya udah jadi orang yang <span class="highlight">lucu, cantik, baik, dan imut banget</span>. Makasih juga udah selalu care dan kasih <i>physical touch</i> ke aku yang bikin nyaman banget.<br><br>
+            Happy Valentine's Day, Uciku! Semoga kita makin deket terus ya! 😊✨
+        </div>
+
+        <div class="qr-section">
+            <p style="font-size: 12px; color: #c9184a; font-weight: bold; margin: 0;">Scan ini ya buat kejutan tambahan! 👇</p>
+            <img src="PL VAL'S DAY UCI.png" alt="QR Code Surprise" class="qr-image">
+            <p style="font-size: 11px; color: #ff758f;">- Dari Hanif dengan ❤️ -</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let loveLevel = 0;
+
+    function spawnParticle(symbol) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = symbol;
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = (Math.random() * 20 + 15) + "px";
+        p.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5000);
+    }
+
+    setInterval(() => spawnParticle('🌸'), 700);
+    setInterval(() => spawnParticle('🤍'), 1000);
+
+    function increaseLove() {
+        if(loveLevel < 100) {
+            loveLevel += 10;
+            document.getElementById('love-bar').style.width = loveLevel + "%";
+            document.getElementById('meter-text').innerText = "Energy buat Uciku: " + loveLevel + "%";
+            
+            const words = ["Cantik!", "Imut!", "Lucu!", "Baik!", "Care!"];
+            const p = document.createElement('div');
+            p.className = 'pujian';
+            p.innerText = words[Math.floor(Math.random()*words.length)];
+            p.style.left = (Math.random() * 60 + 20) + "%";
+            p.style.top = "40%";
+            document.getElementById('main-container').appendChild(p);
+            setTimeout(() => p.remove(), 2000);
+        }
+        
+        if(loveLevel >= 100) {
+            document.getElementById('nextPageBtn').style.display = "block";
+            document.getElementById('meter-text').innerText = "Full! Klik tombol di bawah 👇";
+        }
+    }
+
+    function goToNextPage() {
+        const container = document.getElementById('main-container');
+        container.style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById('page-meter').style.display = "none";
+            document.getElementById('page-pesan').style.display = "block";
+            container.style.opacity = "1";
+            for(let i=0; i<30; i++) { setTimeout(() => spawnParticle('❤️'), i * 100); }
+        }, 500);
+    }
+</script>
+</body>
+</html>
